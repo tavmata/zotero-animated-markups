@@ -1,0 +1,19 @@
+{
+  "addons": {
+    "animated-markups@kich.dev.br": {
+      "updates": [
+        {
+          "version": "1.0.0",
+          "update_link": "https://github.com/tavmata/zotero-animated-markups/releases/download/v1.0.0/animated-markups-1.0.0.xpi",
+          "update_hash": "sha256:b7ccbc9a3a6896112738211d5835ba10726871a2b84bc8836d2875401ecc7a28",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "10.0",
+              "strict_max_version": "10.*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
