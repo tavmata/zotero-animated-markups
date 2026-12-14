@@ -440,7 +440,7 @@ var AnimatedMarkups = (function () {
 		ink.className = dark ? 'zam-ink zam-dark' : 'zam-ink';
 		ink.setAttribute('data-zam', signature);
 		const fx = doc.createElement('div');
-		fx.className = 'zam-fx';
+		fx.className = dark ? 'zam-fx zam-dark' : 'zam-fx';
 
 		for (const m of model) {
 			const def = MARKUP_BY_ID.get(m.kind);
@@ -587,6 +587,7 @@ var AnimatedMarkups = (function () {
 			button.className = 'toolbar-button zam-btn';
 			button.title = def.label;
 			button.setAttribute('aria-label', def.label);
+			button.setAttribute('data-tabstop', '1');
 			button.textContent = def.emoji;
 			button.style.cssText = `width:28px;height:28px;padding:0;font-size:16px;line-height:1;font-family:${EMOJI_FONT};`;
 			button.addEventListener('click', (e) => {
@@ -598,9 +599,20 @@ var AnimatedMarkups = (function () {
 		append(row);
 	}
 
+	// The reader's own highlight/underline switch for selected text; the emoji row follows it
+	function textMode(reader) {
+		try {
+			const state = reader._internalReader && reader._internalReader._state;
+			return state && state.textSelectionAnnotationMode === 'underline' ? 'underline' : 'highlight';
+		}
+		catch (e) {
+			return 'highlight';
+		}
+	}
+
 	function createMarkup(reader, annotation, def) {
 		const json = JSON.parse(JSON.stringify(Cu.waiveXrays(annotation)));
-		json.type = 'highlight';
+		json.type = textMode(reader);
 		json.color = def.color;
 		json.tags = [{ name: def.tag }];
 		let created = null;

@@ -10,6 +10,24 @@ ADDON = ROOT / "addon"
 RELEASES = "https://github.com/tavmata/zotero-animated-markups/releases/download"
 
 
+# Exactly what Zotero loads; anything else left in addon/ stays out of the package
+FILES = (
+    "bootstrap.js",
+    "content/core.js",
+    "content/main.js",
+    "content/style.css",
+    "icon.svg",
+    "manifest.json",
+)
+
+
+def addon_files():
+    missing = [name for name in FILES if not (ADDON / name).is_file()]
+    if missing:
+        raise SystemExit(f"missing from addon/: {', '.join(missing)}")
+    return list(FILES)
+
+
 def main():
     manifest = json.loads((ADDON / "manifest.json").read_text(encoding="utf-8"))
     version = manifest["version"]
@@ -18,9 +36,8 @@ def main():
     dist.mkdir(exist_ok=True)
     out = dist / f"animated-markups-{version}.xpi"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as xpi:
-        for path in sorted(ADDON.rglob("*")):
-            if path.is_file():
-                xpi.write(path, path.relative_to(ADDON).as_posix())
+        for name in addon_files():
+            xpi.write(ADDON / name, name)
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
     updates = {
         "addons": {

@@ -1,7 +1,7 @@
 {
 	"manifest_version": 2,
 	"name": "Animated Markups",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Six animated markups for PDF highlights: rainbow, wrong, right, I didn't understand, I love this and super duper important.",
 	"author": "Otávio M",
 	"homepage_url": "https://github.com/tavmata/zotero-animated-markups",

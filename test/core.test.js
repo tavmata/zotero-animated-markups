@@ -186,3 +186,59 @@ test('buildPageModel keeps only annotations drawn on the page', () => {
 	];
 	assert.deepEqual(core.buildPageModel(anns, 0, T, 1.5).map(m => m.id), ['ON']);
 });
+
+// ---- 1.0.1 ----
+
+const fs = require('node:fs');
+const vm = require('node:vm');
+const { execFileSync } = require('node:child_process');
+const ADDON = path.join(__dirname, '..', 'addon');
+
+test('core.js writes the variation selector U+FE0F as an escape in its regular expressions', () => {
+	const source = fs.readFileSync(path.join(ADDON, 'content', 'core.js'), 'utf8');
+	const regexLines = source.split('\n').filter(line => /\.replace\(\//.test(line));
+	assert.ok(regexLines.length > 0);
+	assert.deepEqual(regexLines.filter(line => line.includes('️')), []);
+	assert.equal(core.isMarkupTag('I love this ❤️'), true);
+	assert.equal(core.isMarkupTag('I love this ❤'), true);
+});
+
+function loadBootstrap() {
+	const cleared = [];
+	const sandbox = {
+		Services: { prefs: { clearUserPref: name => cleared.push(name) } },
+		Zotero: {},
+		ADDON_UNINSTALL: 6,
+		ADDON_UPGRADE: 7,
+		ADDON_DOWNGRADE: 8,
+	};
+	vm.createContext(sandbox);
+	vm.runInContext(fs.readFileSync(path.join(ADDON, 'bootstrap.js'), 'utf8'), sandbox);
+	return { sandbox, cleared };
+}
+
+test('uninstalling the plugin removes its pause preference', () => {
+	const { sandbox, cleared } = loadBootstrap();
+	sandbox.uninstall({ id: 'animated-markups@kich.dev.br' }, sandbox.ADDON_UNINSTALL);
+	assert.deepEqual(cleared, ['extensions.animated-markups.paused']);
+});
+
+test('an update or downgrade keeps the pause preference', () => {
+	const { sandbox, cleared } = loadBootstrap();
+	sandbox.uninstall({}, sandbox.ADDON_UPGRADE);
+	sandbox.uninstall({}, sandbox.ADDON_DOWNGRADE);
+	assert.deepEqual(cleared, []);
+});
+
+test('build.py packs only the plugin files, never a stray file left in addon/', () => {
+	const stray = path.join(ADDON, 'content', 'notes.tmp');
+	fs.writeFileSync(stray, 'scratch');
+	try {
+		const script = 'import sys; sys.path.insert(0, sys.argv[1]); import build; print("\\n".join(build.addon_files()))';
+		const listed = execFileSync('python', ['-I', '-c', script, path.join(__dirname, '..', 'scripts')], { encoding: 'utf8' }).trim().split(/\r?\n/);
+		assert.deepEqual(listed, ['bootstrap.js', 'content/core.js', 'content/main.js', 'content/style.css', 'icon.svg', 'manifest.json']);
+	}
+	finally {
+		fs.unlinkSync(stray);
+	}
+});

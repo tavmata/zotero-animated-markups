@@ -209,6 +209,11 @@
 	color: #6b3df5;
 }
 
+/* Lighter on dark pages, where the purple has too little contrast */
+.zam-fx.zam-dark .zam-st-confused > .zam-p {
+	color: #c4b5ff;
+}
+
 .zam-st-confused > .zam-p:nth-child(2) {
 	animation: zam-q1 3.2s ease-out calc(var(--zam-d, 0) * -1s) infinite;
 }

@@ -41,7 +41,7 @@ When Zotero runs in Portuguese, the rainbow is called Arco-íris and new rainbow
 
 ## Install
 
-1. Download `animated-markups-1.0.0.xpi` from the [latest release](https://github.com/tavmata/zotero-animated-markups/releases/latest).
+1. Download `animated-markups-1.0.1.xpi` from the [latest release](https://github.com/tavmata/zotero-animated-markups/releases/latest).
 2. In Zotero, open **Tools › Plugins**.
 3. Drag the `.xpi` file onto the Plugins window. Or click the gear at the top of the window, choose **Install Plugin From File…** and pick the file.
 

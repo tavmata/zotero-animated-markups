@@ -41,7 +41,7 @@ Com o Zotero em inglês, o arco-íris se chama Rainbow e as marcações novas re
 
 ## Instalar
 
-1. Baixe o arquivo `animated-markups-1.0.0.xpi` da [versão mais recente](https://github.com/tavmata/zotero-animated-markups/releases/latest).
+1. Baixe o arquivo `animated-markups-1.0.1.xpi` da [versão mais recente](https://github.com/tavmata/zotero-animated-markups/releases/latest).
 2. No Zotero, abra **Ferramentas › Extensões**.
 3. Arraste o arquivo `.xpi` para a janela de extensões. Ou clique na engrenagem no alto da janela, escolha **Install Plugin From File…** (essa parte do Zotero aparece em inglês) e escolha o arquivo.
 

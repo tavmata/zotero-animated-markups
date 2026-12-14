@@ -50,7 +50,7 @@
 	function normalizeTag(name) {
 		return String(name)
 			.normalize('NFC')
-			.replace(/️/g, '')
+			.replace(/\uFE0F/g, '')
 			.replace(/[‘’]/g, "'")
 			.replace(/\s+/g, ' ')
 			.trim()

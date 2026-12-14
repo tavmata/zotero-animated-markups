@@ -1,4 +1,4 @@
-/* global Zotero, Services, APP_SHUTDOWN */
+/* global Zotero, Services, APP_SHUTDOWN, ADDON_UNINSTALL */
 /* exported install, startup, shutdown, uninstall */
 'use strict';
 
@@ -25,4 +25,9 @@ function shutdown(data, reason) {
 	AnimatedMarkupsCore = undefined;
 }
 
-function uninstall() {}
+// Removing the plugin also removes its one preference; an update or downgrade keeps it
+function uninstall(data, reason) {
+	if (typeof ADDON_UNINSTALL !== 'undefined' && reason === ADDON_UNINSTALL) {
+		Services.prefs.clearUserPref('extensions.animated-markups.paused');
+	}
+}
